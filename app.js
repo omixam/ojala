@@ -7,15 +7,15 @@ const miles = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.')
 
 /* ---- Textos y memoria ---- */
 const TEXTOS = [
-  { id: 'propio', nombre: 'Tu texto', texto: '' },
+  { id: 'propio', nombre: 'Tu texto', texto: 'Ojalá te animes a escribir. Hasta la frase más sencilla esconde una hazaña.' },
   { id: 'barrio', nombre: 'En el barrio', texto: 'El alcalde salió de la aldea hasta llegar al barrio, con su guitarra y una alfombra azul bajo el brazo. En la azotea, el albañil arreglaba los azulejos. Un gandul dormía en el rincón, sobre dos almohadas. Qué locura de sitio.' },
   { id: 'cocina', nombre: 'En la cocina', texto: 'Pon aceite en la sartén y echa la berenjena, la zanahoria y las alcachofas. Añade azafrán, una taza de arroz y un poco de azúcar. De postre, naranjas, sandía y café. Ojalá sobre algo para el almuerzo.' },
   { id: 'mapa', nombre: 'En el mapa', texto: 'El Guadalquivir nace en Jaén y pasa por Córdoba y Sevilla. La Alhambra está en Granada, frente al Albaicín. De Gibraltar a Zaragoza hay un buen trecho, con Madrid y Guadalajara casi de paso.' },
 ]
 const CLAVE = 'ojala-web'
 const leido = (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || null } catch { return null } })()
-const est = { textos: {}, sel: 'barrio', tam: innerWidth < 760 ? 30 : 44, du: true, color: true, corte: 'redonda', smcp: false, colas: false, ...leido }
-if (!TEXTOS.some(t => t.id === est.sel)) est.sel = 'barrio'
+const est = { textos: {}, sel: 'propio', tam: innerWidth < 760 ? 30 : 44, du: true, color: true, corte: 'redonda', smcp: false, colas: false, ...leido }
+if (!TEXTOS.some(t => t.id === est.sel)) est.sel = 'propio'
 const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(est)) } catch {} }
 const textoDe = id => est.textos[id] || TEXTOS.find(t => t.id === id).texto
 const ed = $('#ed')
@@ -265,6 +265,13 @@ ed.addEventListener('input', () => {
   apunta()
 })
 for (const e of ['pointerdown', 'keydown', 'focus']) ed.addEventListener(e, acabaEscritura)
+// La frase de muestra de «Tu texto» se va al empezar a escribir. Se selecciona antes de que entre la tecla, para que la
+// sustituya el navegador: así funcionan las tildes y el deshacer.
+const quitaMuestra = () => { if (est.sel === 'propio' && !est.textos.propio) ed.select() }
+ed.addEventListener('keydown', e => {
+  if (!e.ctrlKey && !e.metaKey && ([...e.key].length === 1 || ['Dead', 'Process', 'Unidentified', 'Enter', 'Backspace', 'Delete'].includes(e.key))) quitaMuestra()
+})
+ed.addEventListener('paste', quitaMuestra)
 addEventListener('pagehide', () => { if (!escribiendo) guarda() })
 
 $('#vaciar').addEventListener('click', () => {
@@ -469,7 +476,7 @@ const inicio = textoDe(est.sel)
 if (leido || calma.matches || vista !== 'probar') ed.value = inicio
 else {
   // Solo la primera visita: el texto se escribe solo y se ve a la fuente reconocer cada palabra.
-  const t0 = performance.now(), dura = 2600
+  const t0 = performance.now(), dura = 1800
   escribiendo = { texto: inicio }
   escribiendo.reloj = setInterval(() => {
     const p = Math.min(1, (performance.now() - t0) / dura)
