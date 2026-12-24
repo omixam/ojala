@@ -1,0 +1,16 @@
+{
+  "name": "Ojalá",
+  "short_name": "Ojalá",
+  "description": "Una tipografía que da color y un nuevo trazo a los arabismos.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
+  "icons": [
+    { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icono-recorte-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
