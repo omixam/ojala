@@ -1,4 +1,5 @@
 /* Interfaz monocroma y tiempos de Animacedario. El color queda para los arabismos. */
+@font-face{font-family:OpenMono;src:url(img/OpenMono-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:OpenMono;src:url(img/OpenMono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:OpenMono;src:url(img/OpenMono-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Ojala;src:url(fuente/Ojala.woff2) format("woff2");font-weight:400;font-display:block}
@@ -174,8 +175,8 @@ input[type=range]:active::-moz-range-thumb{scale:1.2}
 /* Sobre Ojalá */
 #v-sobre{padding-bottom:26px}
 #v-sobre section{padding:52px 0;border-bottom:1px solid var(--edge)}
-h1{font-size:clamp(30px,3.55vw,52px);line-height:1.08;letter-spacing:-.05em;margin:0;font-weight:600;text-wrap:balance}
-h2{font-size:28px;line-height:1.2;letter-spacing:-1px;margin:0 0 18px;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(30px,3.55vw,52px);line-height:1.08;letter-spacing:-.05em;margin:0;font-weight:300;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;letter-spacing:-1px;margin:0 0 18px;font-weight:300;text-wrap:balance}
 #v-sobre p{margin:0 0 14px;max-width:62ch;text-wrap:pretty}
 #v-sobre .lead{font-size:19px;margin-top:20px}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60px}
@@ -215,7 +216,7 @@ figcaption,.nota{font-size:14px;color:var(--muted)}figcaption{margin-top:9px}
 .reparto{display:flex;gap:3px;height:34px;margin:18px 0 16px}
 .reparto i{background:var(--c);border-radius:3px;flex:1}
 .cifras{display:flex;flex-wrap:wrap;gap:14px 60px;margin:0}
-.cifras dt{display:flex;align-items:center;gap:9px;font-size:14px}.cifras dd{margin:2px 0 0;font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.05em}
+.cifras dt{display:flex;align-items:center;gap:9px;font-size:14px}.cifras dd{margin:2px 0 0;font-size:34px;line-height:1.2;font-weight:300;letter-spacing:-.05em}
 details{border-bottom:1px solid var(--edge)}details:last-of-type{border:0}
 summary{list-style:none;position:relative;padding:14px 0 14px 22px;cursor:pointer;font-size:16px}
 summary::-webkit-details-marker{display:none}
