@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Ojalá</title>
+<meta name="claude:search" content="Probador de Ojalá, una tipografía que da color y otro trazo a las palabras castellanas de origen árabe mientras se escribe. Tiene un editor a pantalla completa con textos de ejemplo, recuento de arabismos, tamaño de letra y descarga de la tipografía, y una página «Sobre Ojalá» con la historia del proyecto. Interfaz monocroma en letra monoespaciada, con acentos almagre y azafrán.">
+<meta name="description" content="Una tipografía que da color a las palabras castellanas de origen árabe mientras escribes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Ojalá">
+<meta property="og:description" content="Una tipografía que da color a las palabras castellanas de origen árabe mientras escribes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omixam.github.io/ojala/">
+<meta property="og:image" content="https://omixam.github.io/ojala/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuente/Ojala.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>try{const t=JSON.parse(localStorage.getItem("ojala-web"))?.tema;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head><body>
+<header><nav aria-label="Principal">
+ <a class="marca" href="#probar" aria-label="Ojalá"><svg id="logo" width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="13" width="32" height="10" rx="2"/></svg><span class="nombre" aria-hidden="true"><span class="lat">Ojalá</span><span class="ara">Ojalá</span></span></a>
+ <div class="secciones"><a href="#probar" aria-current="page">Probar</a><a href="#sobre">Sobre Ojalá</a><i class="linea" aria-hidden="true"></i></div>
+ <button id="tema" aria-label="Modo oscuro" aria-pressed="false" title="Modo oscuro"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask id="mordisco"><rect width="24" height="24" fill="#fff"/><circle class="sombra" cx="12" cy="12" r="8" fill="#000"/></mask><circle class="astro" cx="12" cy="12" r="9" mask="url(#mordisco)"/><g class="rayos"><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></g></svg></button>
+ <button class="primario menu" id="descargar" popovertarget="m-descargar" aria-haspopup="true"><span>Descargar</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="flecha"><path d="M12 4v13M6 11l6 6 6-6"/></g><path d="M5 21h14"/></svg></button>
+</nav></header>
+
+<div id="m-descargar" class="flota" popover>
+ <button data-baja="ojala.zip"><b>Todo, también para web</b><small>ZIP</small></button>
+ <button data-baja="Ojala.ttf"><b>Redonda</b><small>TTF</small></button>
+ <button data-baja="Ojala-Negrita.ttf"><b>Negrita</b><small>TTF</small></button>
+ <button data-baja="Ojala-Nota.ttf"><b>Texto pequeño</b><small>TTF</small></button>
+ <p id="aviso" role="status" hidden></p>
+</div>
+
+<main id="v-probar">
+ <h1 class="oculto">Prueba Ojalá</h1>
+ <div class="barra">
+  <div class="chips" id="textos" role="group" aria-label="Texto de prueba"></div>
+  <div class="acciones">
+   <button id="estilo" popovertarget="m-estilo" aria-haspopup="true">Estilo<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/><g class="der"><circle cx="8" cy="7" r="3"/></g><g class="izq"><circle cx="16" cy="17" r="3"/></g></svg></button>
+   <div id="m-estilo" class="flota" popover aria-label="Estilo de la letra">
+    <div class="chips" id="cortes" role="group" aria-label="Corte"></div>
+    <label class="conmuta"><span>Versalitas</span><input type="checkbox" role="switch" id="c-smcp"><i class="via" aria-hidden="true"><b></b></i></label>
+    <label class="conmuta"><span>Finales con cola</span><input type="checkbox" role="switch" id="c-colas"><i class="via" aria-hidden="true"><b></b></i></label>
+   </div>
+   <button id="subir" title="Prueba con un .txt o un .md tuyo. El archivo no sale de tu navegador.">Subir<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="sube"><path d="M12 17V4M6 10l6-6 6 6"/></g><path d="M5 21h14"/></svg></button><input type="file" id="archivo" accept=".txt,.md,text/plain,text/markdown" hidden>
+   <button id="copiar">Copiar</button>
+   <button id="vaciar">Vaciar</button>
+  </div>
+ </div>
+ <textarea id="ed" class="ojala" lang="es" spellcheck="false" autocapitalize="sentences" aria-label="Escribe para probar la tipografía" placeholder="Escribe o pega un texto"></textarea>
+ <div class="pie">
+  <div class="cuenta">
+   <span class="total"><span id="n-total">0</span> <span id="t-total">palabras</span></span>
+   <button id="b-ar" popovertarget="m-ar"><i class="punto ar"></i><span class="num" id="n-ar">0</span> <span id="t-ar">arabismos</span></button>
+   <button id="b-du" popovertarget="m-du"><i class="punto du"></i><span class="num" id="n-du">0</span> <span id="t-du">dudosas</span></button>
+  </div>
+  <div class="mandos">
+   <label class="tam"><span class="oculto">Tamaño de la letra</span><span aria-hidden="true" class="a1">A</span><input type="range" id="tam" min="16" max="120" value="44"><span aria-hidden="true" class="a2">A</span></label>
+   <label class="conmuta"><span>Dudosas</span><input type="checkbox" role="switch" id="c-du" checked><i class="via du" aria-hidden="true"><b></b></i></label>
+   <label class="conmuta"><span>Color</span><input type="checkbox" role="switch" id="c-color" checked><i class="via ar" aria-hidden="true"><b></b></i></label>
+  </div>
+ </div>
+ <div id="m-ar" class="flota lista" popover aria-label="Palabras de origen árabe"></div>
+ <div id="m-du" class="flota lista" popover aria-label="Palabras de origen dudoso"></div>
+</main>
+
+<main id="v-sobre" hidden>
+ <section class="dos entrada">
+  <div>
+   <h1>Una tipografía que reconoce los arabismos</h1>
+   <p class="lead">Ojalá da color y otro trazo a las palabras castellanas de origen árabe mientras escribes. Es un proyecto tipográfico que quiere dar visibilidad a la riqueza de nuestro idioma.</p>
+   <div class="fila"><button class="primario menu" popovertarget="m-descargar" aria-haspopup="true"><span>Descargar</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="flecha"><path d="M12 4v13M6 11l6 6 6-6"/></g><path d="M5 21h14"/></svg></button><a class="boton" href="#probar">Probarla</a></div>
+  </div>
+  <div class="ficha">
+   <div class="chips" id="plumas" role="group" aria-label="Pluma"><button class="chip" aria-pressed="false">Pluma latina</button><button class="chip on" aria-pressed="true">Pluma árabe</button></div>
+   <div class="muestra ojala" role="img" aria-label="La palabra ojalá con las dos plumas"><span class="lat">ojalá</span><span class="ara">ojalá</span></div>
+   <svg class="plumin" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="38" width="84" height="24" rx="3"/></svg>
+  </div>
+ </section>
+
+ <section>
+  <h2>Dos plumas para un mismo esqueleto</h2>
+  <div class="dos">
+   <p>La letra latina engorda en las verticales y la árabe, en las horizontales. Depende de cómo se incline la pluma. En Ojalá, los arabismos conservan la forma castellana y cambian solo de pluma. Las palabras de origen dudoso se quedan a medio giro.</p>
+   <p>La idea viene de Jerónimo Gil, que grabó los tipos del <i>Quijote</i> de Ibarra de 1780 y también una letra árabe. La base latina de Ojalá es la Ibarra Real Nova, versión digital de aquellos tipos.</p>
+  </div>
+  <div class="dos laminas">
+   <figure><img src="img/gil-latina.jpg" alt="Una línea de letra latina impresa en 1799" loading="lazy"><figcaption>Letra latina, con la pluma a unos 21°</figcaption></figure>
+   <figure><img src="img/gil-arabe.jpg" alt="Una línea de letra árabe impresa en 1799" loading="lazy"><figcaption>Árabe de Gil, con la pluma a unos 69°</figcaption></figure>
+  </div>
+  <p class="nota">Del <a href="https://archive.org/details/6050_20220815" target="_blank" rel="noopener">muestrario de la Imprenta Real de 1799</a>. Los ángulos son una medida aproximada, hecha sobre pocas líneas. La historia de esta letra la cuenta <a href="https://eprints.soton.ac.uk/355433/1/Final_20PhD_20thesis_Andreu_20Balius.pdf" target="_blank" rel="noopener">la tesis de Andreu Balius</a>.</p>
+ </section>
+
+ <section>
+  <h2>Cómo funciona Ojalá</h2>
+  <div class="dos">
+   <p>OpenType es el formato de casi todas las tipografías actuales. Además de los dibujos de las letras, admite reglas para cambiar unos por otros, como las que unen una «f» y una «i». El programa donde escribes las aplica antes de mostrar el texto. En Ojalá, la lista de palabras y las reglas van dentro del propio archivo.</p>
+   <p>Cada letra del alfabeto tiene tres dibujos: con la pluma latina, con la árabe y con la pluma a medio giro de las de origen dudoso. Las reglas deciden cuál toca en cada palabra, en tres pasos.</p>
+  </div>
+  <div class="dos como">
+   <ol class="pasos" id="pasos">
+    <li><button aria-pressed="false"><b>1. Encuentra dónde empieza y acaba</b><span>Mira qué tiene al lado cada letra. Así no confunde una palabra con un trozo de otra más larga.</span></button></li>
+    <li><button aria-pressed="false"><b>2. La busca en la lista</b><span>Hay una regla para cada forma: una para «azúcar» y otra para «azúcares». Si coincide, cambia la primera letra.</span></button></li>
+    <li><button aria-pressed="true"><b>3. Pasa el cambio a las demás letras</b><span>La letra que va detrás de una ya cambiada cambia también, y así hasta el final de la palabra.</span></button></li>
+   </ol>
+   <div class="ficha paso3" id="como"><div class="muestra ojala" role="img" aria-label="La palabra azúcar, que cambia de pluma letra a letra"><div class="palabra"><span class="lat">azúcar</span><span class="ara">azúcar</span></div></div></div>
+  </div>
+  <p>Dentro del archivo, el trabajo se reparte en varias tablas.</p>
+  <dl class="piezas">
+   <div><dt>GSUB</dt><dd>Guarda la lista y las reglas de sustitución. Muchos programas las llaman «alternativas contextuales».</dd></div>
+   <div><dt>GPOS</dt><dd>Ajusta el espacio entre las letras, porque cada pluma deja un hueco distinto.</dd></div>
+   <div><dt>COLR y CPAL</dt><dd>Guardan el color. Hay una paleta para fondo claro y otra para fondo oscuro.</dd></div>
+  </dl>
+  <p>Solo cambia el dibujo. Si copias el texto o lo buscas, sigue siendo el que escribiste. Ojalá tampoco entiende lo que lee: compara letras, así que no puede distinguir los sentidos de una misma palabra.</p>
+ </section>
+
+ <section>
+  <h2>Por qué almagre y azafrán</h2>
+  <div class="dos">
+   <p>Los colores se eligieron por su nombre: «almagre» y «azafrán» también son arabismos. El almagre, más intenso, es para las palabras de origen árabe seguro. El azafrán, para las de origen dudoso.</p>
+   <p>El resto de la web no lleva color, para que solo destaquen los arabismos. Si prefieres verlos como el resto del texto, puedes apagar el color y dejar solo el cambio de trazo.</p>
+  </div>
+  <div class="dos colores">
+   <figure><div class="tinte ojala muestra">almagre</div><figcaption><i class="punto ar"></i><span>Es un óxido rojo de hierro que se usa en pintura. La Academia lleva su nombre hasta una palabra árabe que significa «tierra roja».</span></figcaption></figure>
+   <figure><div class="tinte ojala muestra amarillo">azafrán</div><figcaption><i class="punto du"></i><span>Es la especia que tiñe el arroz de amarillo. Su nombre viene del árabe <i>za‘farān</i>. Aquí va en su propio color para enseñarlo. Cuando la escribes sale en almagre, porque su origen es seguro.</span></figcaption></figure>
+  </div>
+ </section>
+
+ <section>
+  <h2>Cómo se decide qué es un arabismo</h2>
+  <div class="dos">
+   <p>Se han cotejado <span data-n="revisadas">1.684</span> palabras en siete fuentes, entre ellas el diccionario de la Academia, los glosarios de Dozy y Eguílaz y Wikcionario. Cuando se ha podido consultar el diccionario actual de la Academia, manda lo que dice. Si no, para dar un origen por seguro tienen que coincidir al menos dos fuentes, y una debe ser moderna. Solo se libran unos cien préstamos evidentes, como «falafel».</p>
+   <div><p>Con plurales, conjugaciones y derivados, la tipografía reconoce <span data-n="formas">16.553</span> formas. Unas pocas palabras solo se reconocen en ciertas expresiones, como «he aquí».</p>
+   <p>También reconoce <span data-n="nombres">602</span> nombres propios, casi todos de lugares. Se han cotejado sobre todo con el estudio de Asín Palacios de 1944, Wikipedia y Wikcionario. Entran algunos más antiguos que llegaron al castellano a través del árabe, como Sevilla, la Hispalis romana.</p></div>
+  </div>
+  <div class="reparto" role="img" id="reparto"><i class="ar"></i><i class="du"></i><i class="fu"></i></div>
+  <dl class="cifras"><div><dt><i class="punto ar"></i>Origen árabe seguro</dt><dd data-n="seguras">1.275</dd></div><div><dt><i class="punto du"></i>Origen dudoso</dt><dd data-n="dudosas">251</dd></div><div><dt><i class="punto fu"></i>Fuera de la lista</dt><dd data-n="fuera">156</dd></div></dl>
+ </section>
+
+ <section>
+  <h2>Por qué existe Ojalá</h2>
+  <p class="voces ojala">aceite, barrio, almohada, tarea, azul, hasta, ojalá</p>
+  <div class="dos">
+   <p>Ojalá quiere dar visibilidad a la riqueza de nuestro idioma. El castellano se ha hecho con palabras de muchos sitios, y una parte llegó del árabe. Usamos muchas de ellas a diario sin acordarnos de dónde vienen.</p>
+   <p>El color no señala un error ni una palabra ajena. Las palabras de origen árabe son tan nuestras como las demás. Ojalá las pone a la vista para celebrarlas.</p>
+  </div>
+ </section>
+
+ <section>
+  <h2>Preguntas</h2>
+  <details><summary>¿Qué quiere decir «dudosa»?</summary><div class="cuerpo"><div class="texto"><p>Que su origen no está claro. La duda es sobre la etimología, no sobre la palabra. A veces la Academia dice «quizá», como en «zumo» o «loco». Otras veces solo una fuente defiende el origen árabe, como en «barbacana», o las fuentes se contradicen. «Alboroto» quizá venga del latín, pero la Academia cree que se cruzó con «alborozar», que sí es árabe. Con los nombres propios pasa igual: el origen de Madrid se sigue discutiendo.</p></div></div></details>
+  <details><summary>¿Por qué no se colorea una palabra?</summary><div class="cuerpo"><div class="texto"><p>Puede que venga de otra lengua, que falte en la lista o que le falte la tilde: «azucar» no se reconoce y «azúcar» sí. Los nombres propios necesitan la mayúscula inicial, y faltan muchos de aldeas, fincas y arroyos. Algunas palabras dependen de lo que tienen al lado. «Mate» solo se colorea en «jaque mate» y «balde», en «en balde» o «de balde».</p></div></div></details>
+  <details><summary>¿Dónde funciona?</summary><div class="cuerpo"><div class="texto"><p>En programas que admitan alternativas contextuales de OpenType. En algunos hay que activarlas. Se ha probado con color en Chrome, Firefox y LibreOffice. En Inkscape y Scribus no hay color, pero el trazo sí cambia. Aún falta probarla en Safari, Word, InDesign, Illustrator y Figma.</p></div></div></details>
+  <details><summary>¿Cómo la uso en una web?</summary><div class="cuerpo"><div class="texto"><p>Los archivos WOFF2 están en el ZIP. La negrita y el corte para texto pequeño van aparte.</p><div class="codigo"><pre id="css">@font-face {
+  font-family: "Ojalá";
+  src: url("Ojala.woff2") format("woff2");
+}
+body { font-family: "Ojalá", serif; }
+
+/* Sin las dudosas */
+.seguras { font-feature-settings: "ss01"; }
+/* Sin color, solo el trazo */
+.trazo { font-feature-settings: "ss02"; }
+/* Finales con cola */
+.colas { font-feature-settings: "ss03"; }
+/* Versalitas */
+.versalitas { font-feature-settings: "smcp"; }</pre><button class="primario" id="copia-css">Copiar</button></div></div></div></details>
+  <details><summary>¿Puedo usarla en mis proyectos?</summary><div class="cuerpo"><div class="texto"><p>Sí, también en los comerciales. Tiene la licencia libre <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>, la misma que la Ibarra Real Nova. No se puede vender la tipografía por separado. Si la redistribuyes, incluye la licencia, y si la modificas, publica tu versión con la misma.</p></div></div></details>
+ </section>
+ <footer><span>Ojalá <span id="version">0.4.5</span>, por <a href="https://x.com/omixam" target="_blank" rel="noopener">Máximo Gavete</a></span><span>Otros proyectos: <a href="https://honos.es" target="_blank" rel="noopener">Honos</a> y <a href="https://animacedario.com/" target="_blank" rel="noopener">Animacedario</a></span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,27 @@
+# Ojalá
+
+Una tipografía que da color y otro trazo a las palabras castellanas de origen árabe mientras escribes. Es un proyecto tipográfico que quiere dar visibilidad a la riqueza de nuestro idioma.
+
+**Pruébala y descárgala en [omixam.github.io/ojala](https://omixam.github.io/ojala/).**
+
+## Qué hay aquí
+
+- `index.html`, `estilo.css`, `app.js`: la web. Es estática y no necesita compilación.
+- `fuente/`: la tipografía en TTF y WOFF2, la lista de palabras que usa la web y `ojala.zip`, que incluye el código con el que se genera.
+- `actualiza.py`: pasa una versión nueva de la tipografía a la web.
+
+## Verla en tu ordenador
+
+    python3 -m http.server
+
+Y abre http://localhost:8000.
+
+## Actualizar la tipografía
+
+    python3 actualiza.py ojala-X.Y.zip arabismos.csv
+
+Cambia los archivos de `fuente/`, la versión y las cifras de `index.html`. Los nombres propios se cuentan con `nombres.csv`, que debe estar junto a `arabismos.csv`. Al subir el cambio a `main`, GitHub Pages actualiza la web.
+
+## Licencias
+
+Ojalá tiene la licencia [SIL Open Font License 1.1](OFL.txt), como la Ibarra Real Nova en la que se basa. La web usa además OpenMono, con la misma licencia. Las formas de cada palabra se generan con el diccionario rla-es; su licencia está dentro de `ojala.zip`.
