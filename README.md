@@ -24,4 +24,4 @@ Cambia los archivos de `fuente/`, la versión y las cifras de `index.html`. Los 
 
 ## Licencias
 
-Ojalá tiene la licencia [SIL Open Font License 1.1](OFL.txt), como la Ibarra Real Nova en la que se basa. La web usa además OpenMono, con la misma licencia. Las formas de cada palabra se generan con el diccionario rla-es; su licencia está dentro de `ojala.zip`.
+Ojalá tiene la licencia [SIL Open Font License 1.1](OFL.txt), como la [Ibarra Real Nova](https://github.com/googlefonts/ibarrareal), de José María Ribagorda y Octavio Pardo, de la que es una variación. La web usa además OpenMono, con la misma licencia. Las formas de cada palabra se generan con el diccionario rla-es; su licencia está dentro de `ojala.zip`.
