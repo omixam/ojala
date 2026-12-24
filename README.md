@@ -2,7 +2,7 @@
 
 Una tipografía que da color y otro trazo a las palabras castellanas de origen árabe mientras escribes. Es un proyecto tipográfico que quiere dar visibilidad a la riqueza de nuestro idioma.
 
-**Pruébala y descárgala en [omixam.github.io/ojala](https://omixam.github.io/ojala/).**
+**Pruébala y descárgala en [ojalatipografia.es](https://ojalatipografia.es/).**
 
 ## Qué hay aquí
 
