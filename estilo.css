@@ -110,6 +110,7 @@ button,.boton,.conmuta{transition:color var(--feedback) var(--ease-out),border-c
 .fijo #v-probar{min-height:0}
 .barra{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:24px 0 0}
 .acciones{display:flex;gap:8px}
+.acciones>button{padding-inline:14px}
 #ed{mask-image:linear-gradient(#000 calc(100% - 20px),#0000);flex:1;width:100%;min-height:180px;margin:26px 0 0;padding:0 0 20px;border:0;outline:0;resize:none;background:transparent;font-size:var(--tam,44px);line-height:1.32;caret-color:var(--almagre);scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 #ed::placeholder{color:var(--muted);opacity:.7}
 #v-probar.suelta #ed{background:var(--surface);border-radius:12px}
@@ -243,6 +244,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pa
  button:not(:disabled):hover .hoja{translate:2px 2px}
  button:not(:disabled):hover .tapa{translate:0 -2px;rotate:-14deg}
  button:not(:disabled):hover .vuelve{translate:-2px 0}
+ button:not(:disabled):hover .esl1{translate:1.5px -1.5px}button:not(:disabled):hover .esl2{translate:-1.5px 1.5px}
  .flota button:hover{background:var(--surface)}
  .cuenta button:not(:disabled):hover [id^=t-]{text-decoration:underline;text-underline-offset:4px}
 }
@@ -253,7 +255,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pa
  #logo{width:28px;height:28px}
  .barra{padding-top:14px}
  .chips{gap:6px}#textos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-5vw;padding:2px 5vw}
- .chip{flex:none;padding:8px 13px}.acciones{gap:6px}.acciones button{padding-inline:13px}
+ .chip{flex:none;padding:8px 13px}.acciones{gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-5vw;padding:2px 5vw}.acciones>button{flex:none;padding-inline:13px}
  #ed{margin-top:16px}
  .pie{padding:6px 0 8px;gap:0 18px}.cuenta,.mandos{gap:16px;width:100%}.mandos{justify-content:space-between}
  .tam{flex:1;max-width:150px}input[type=range]{width:100%}

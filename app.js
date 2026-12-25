@@ -12,11 +12,27 @@ const TEXTOS = [
   { id: 'cocina', nombre: 'En la cocina', texto: 'Pon aceite en la sartén y echa la berenjena, la zanahoria y las alcachofas. Añade azafrán, una taza de arroz y un poco de azúcar. De postre, naranjas, sandía y café. Ojalá sobre algo para el almuerzo.' },
   { id: 'mapa', nombre: 'En el mapa', texto: 'El Guadalquivir nace en Jaén y pasa por Córdoba y Sevilla. La Alhambra está en Granada, frente al Albaicín. De Gibraltar a Zaragoza hay un buen trecho, con Madrid y Guadalajara casi de paso.' },
 ]
+// Un enlace compartido lleva el texto detrás de #, así que no llega al servidor: z es texto comprimido y t, texto tal cual.
+const ENLACE = /^#[zt]=./
+const recibido = ENLACE.test(location.hash) ? location.hash : ''
+if (recibido) TEXTOS.unshift({ id: 'compartido', nombre: 'Compartido', texto: '' })
 const CLAVE = 'ojala-web'
 const leido = (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || null } catch { return null } })()
 const est = { textos: {}, sel: 'propio', tam: innerWidth < 760 ? 30 : 44, du: true, color: true, corte: 'redonda', smcp: false, colas: false, ...leido }
 if (!TEXTOS.some(t => t.id === est.sel)) est.sel = 'propio'
-const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(est)) } catch {} }
+// El texto compartido no se mezcla con los propios: solo dura lo que la pestaña, para que recargar no borre los cambios.
+const selPropia = est.sel
+if (recibido) {
+  est.sel = 'compartido'
+  try { const c = JSON.parse(sessionStorage.getItem(CLAVE)); if (c?.enlace === recibido) est.textos.compartido = c.texto } catch {}
+}
+const guarda = () => {
+  const { compartido, ...textos } = est.textos
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify({ ...est, textos, sel: est.sel === 'compartido' ? selPropia : est.sel }))
+    if (compartido !== undefined) sessionStorage.setItem(CLAVE, JSON.stringify({ enlace: recibido, texto: compartido }))
+  } catch {}
+}
 const textoDe = id => est.textos[id] || TEXTOS.find(t => t.id === id).texto
 const ed = $('#ed')
 
@@ -61,6 +77,7 @@ const ico = d => `<svg class="ico" width="16" height="16" viewBox="0 0 24 24" ar
 const ICONOS = {
   Copiar: ico('<path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/><g class="hoja"><rect x="9" y="9" width="12" height="12" rx="1.5"/></g>'),
   Vaciar: ico('<g class="tapa"><path d="M4 7h16M9 7V4h6v3"/></g><path d="M6 11l1 10h10l1-10"/>'),
+  Compartir: ico('<g class="esl1"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/></g><g class="esl2"><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></g>'),
   Deshacer: ico('<g class="vuelve"><path d="M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3"/></g>'),
 }
 function rotulo(boton, iconos = {}) {
@@ -177,7 +194,8 @@ function cuenta() {
   const r = lista = analiza(ed.value)
   marcador('total', r.total); $('#t-total').textContent = r.total === 1 ? 'palabra' : 'palabras'
   $('#vaciar').disabled = !ed.value && !deshacer
-  $('#copiar').disabled = !ed.value
+  $('#copiar').disabled = $('#compartir').disabled = !ed.value
+  if (!escribiendo) prepara()
   if (!listo) return
   marcador('ar', r.ar.length); $('#t-ar').textContent = r.ar.length === 1 ? 'arabismo' : 'arabismos'
   marcador('du', r.du.length); $('#t-du').textContent = r.du.length === 1 ? 'dudosa' : 'dudosas'
@@ -213,7 +231,7 @@ function enseña(a, b) {
 
 /* ---- Editor ---- */
 let escribiendo, deshacer = null
-const ponVaciar = rotulo($('#vaciar'), ICONOS), ponCopiar = rotulo($('#copiar'), ICONOS), ponCss = rotulo($('#copia-css'))
+const ponVaciar = rotulo($('#vaciar'), ICONOS), ponCopiar = rotulo($('#copiar'), ICONOS), ponCompartir = rotulo($('#compartir'), ICONOS), ponCss = rotulo($('#copia-css'))
 const cajaTextos = $('#textos')
 const botones = TEXTOS.map(t => {
   const b = document.createElement('button')
@@ -291,6 +309,50 @@ const copia = (boton, pon, dame) => {
 }
 copia($('#copiar'), ponCopiar, () => { acabaEscritura(); return ed.value })
 copia($('#copia-css'), ponCss, () => $('#css').textContent)
+
+/* ---- Compartir: el enlace se prepara al escribir, porque Safari solo deja copiar en el mismo instante del clic ---- */
+const LARGO = 12000
+const base = window.claude?.use ? 'https://ojalatipografia.es/' : location.origin + location.pathname
+const pasa = (datos, por) => new Response(new Blob([datos]).stream().pipeThrough(por))
+async function enlaza(t) {
+  if (!window.CompressionStream) return base + '#t=' + encodeURIComponent(t)
+  const b = new Uint8Array(await pasa(t, new CompressionStream('deflate-raw')).arrayBuffer())
+  // Acaba siempre en 0: muchos chats dejan fuera del enlace un guion final
+  let c = ''
+  for (const x of b) c += String.fromCharCode(x)
+  return base + '#z=' + btoa(c).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + '0'
+}
+async function lee(h) {
+  const v = h.slice(3)
+  if (h[1] === 't') return decodeURIComponent(v).slice(0, LARGO)
+  if (!v.endsWith('0')) throw new Error('enlace cortado')
+  const b = Uint8Array.from(atob(v.slice(0, -1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
+  // Se lee por trozos y se corta: un enlace corto podría esconder un texto enorme
+  const lector = pasa(b, new DecompressionStream('deflate-raw')).body.pipeThrough(new TextDecoderStream()).getReader()
+  let t = ''
+  while (t.length < LARGO) { const { done, value } = await lector.read(); if (done) break; t += value }
+  return t.slice(0, LARGO)
+}
+let enlace = {}
+async function prepara() {
+  const texto = ed.value
+  if (!texto || texto === enlace.texto || texto.length > LARGO) return
+  const url = await enlaza(texto)
+  if (texto === ed.value) enlace = { texto, url }
+}
+let relojCompartir
+$('#compartir').addEventListener('click', async () => {
+  acabaEscritura(); clearTimeout(relojCompartir)
+  if (ed.value.length > LARGO) ponCompartir('Muy largo')
+  else try {
+    if (enlace.texto !== ed.value) await prepara()
+    // En el móvil, el menú de compartir del sistema
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ title: 'Ojalá', url: enlace.url })
+    await navigator.clipboard.writeText(enlace.url)
+    ponCompartir('Copiado', true)
+  } catch (e) { if (e?.name === 'AbortError') return; ponCompartir('No se pudo') }
+  relojCompartir = setTimeout(() => ponCompartir('Compartir', false, -1), 1800)
+})
 
 const abre = async f => { if (!f) return; const t = (await f.text()).replace(/\r\n?/g, '\n').normalize('NFC'); elige('propio'); sustituye(t); ed.setSelectionRange(0, 0); ed.scrollTop = 0 }
 $('#subir').addEventListener('click', () => $('#archivo').click())
@@ -419,7 +481,11 @@ function navega() {
   scrollTo(0, 0)
   $('#v-' + v).animate(calma.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: suave })
 }
-addEventListener('hashchange', navega)
+addEventListener('hashchange', () => {
+  // Otro enlace compartido en la misma pestaña: se empieza de nuevo con él
+  if (ENLACE.test(location.hash) && location.hash !== recibido) return location.reload()
+  navega()
+})
 document.fonts.ready.then(() => ponLinea())
 addEventListener('resize', () => ponLinea())
 
@@ -473,7 +539,13 @@ for (const paso of ['pointerenter', 'pointerleave']) $('.marca').addEventListene
 /* ---- Arranque ---- */
 navega()
 const inicio = textoDe(est.sel)
-if (leido || calma.matches || vista !== 'probar') ed.value = inicio
+if (recibido) {
+  ed.value = inicio
+  lee(recibido).then(t => {
+    TEXTOS[0].texto = t.replace(/\r\n?/g, '\n').normalize('NFC')
+    if (est.sel === 'compartido' && est.textos.compartido === undefined) { ed.value = TEXTOS[0].texto; cuenta() }
+  }).catch(() => { ed.placeholder = 'Este enlace está incompleto. Pide que te lo envíen otra vez.' })
+} else if (leido || calma.matches || vista !== 'probar') ed.value = inicio
 else {
   // Solo la primera visita: el texto se escribe solo y se ve a la fuente reconocer cada palabra.
   const t0 = performance.now(), dura = 1800
