@@ -12,7 +12,7 @@ const TEXTOS = [
   { id: 'cocina', nombre: 'En la cocina', texto: 'Pon aceite en la sartén y echa la berenjena, la zanahoria y las alcachofas. Añade azafrán, una taza de arroz y un poco de azúcar. De postre, naranjas, sandía y café. Ojalá sobre algo para el almuerzo.' },
   { id: 'mapa', nombre: 'En el mapa', texto: 'El Guadalquivir nace en Jaén y pasa por Córdoba y Sevilla. La Alhambra está en Granada, frente al Albaicín. De Gibraltar a Zaragoza hay un buen trecho, con Madrid y Guadalajara casi de paso.' },
 ]
-// Un enlace compartido lleva el texto detrás de #, así que no llega al servidor: z es texto comprimido y t, texto tal cual.
+// Un enlace compartido trae el texto detrás de #: z es texto comprimido y t, texto tal cual.
 const ENLACE = /^#[zt]=./
 const recibido = ENLACE.test(location.hash) ? location.hash : ''
 if (recibido) TEXTOS.unshift({ id: 'compartido', nombre: 'Compartido', texto: '' })
@@ -320,7 +320,9 @@ async function enlaza(t) {
   // Acaba siempre en 0: muchos chats dejan fuera del enlace un guion final
   let c = ''
   for (const x of b) c += String.fromCharCode(x)
-  return base + '#z=' + btoa(c).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + '0'
+  const codigo = btoa(c).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + '0'
+  // El servicio de enlaces/ añade la imagen del texto a la vista previa y salta aquí. No admite direcciones enormes.
+  return base === 'https://ojalatipografia.es/' && codigo.length < 15000 ? 'https://texto.ojalatipografia.es/' + codigo : base + '#z=' + codigo
 }
 async function lee(h) {
   const v = h.slice(3)
