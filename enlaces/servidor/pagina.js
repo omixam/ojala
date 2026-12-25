@@ -12,7 +12,7 @@ export function pagina({ t, codigo, aqui, web, imagen }) {
 <meta property="og:title" content="Escrito con Ojalá">
 <meta property="og:description" content="${descripcion}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${aqui}${codigo}">
+<meta property="og:url" content="${aqui}">
 <meta property="og:image" content="${imagen}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
