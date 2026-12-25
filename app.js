@@ -12,9 +12,11 @@ const TEXTOS = [
   { id: 'cocina', nombre: 'En la cocina', texto: 'Pon aceite en la sartén y echa la berenjena, la zanahoria y las alcachofas. Añade azafrán, una taza de arroz y un poco de azúcar. De postre, naranjas, sandía y café. Ojalá sobre algo para el almuerzo.' },
   { id: 'mapa', nombre: 'En el mapa', texto: 'El Guadalquivir nace en Jaén y pasa por Córdoba y Sevilla. La Alhambra está en Granada, frente al Albaicín. De Gibraltar a Zaragoza hay un buen trecho, con Madrid y Guadalajara casi de paso.' },
 ]
-// Un enlace compartido trae el texto detrás de #: z es texto comprimido y t, texto tal cual.
+// Un enlace compartido es ojalatipografia.es/<código>, y la página trae ese código en un meta. Los primeros llevaban el
+// texto detrás de #: z es el mismo código y t, el texto tal cual. Se guardan todos con esa forma.
 const ENLACE = /^#[zt]=./
-const recibido = ENLACE.test(location.hash) ? location.hash : ''
+const traido = $('meta[name="ojala-texto"]')?.content
+const recibido = ENLACE.test(location.hash) ? location.hash : traido ? '#z=' + traido : ''
 if (recibido) TEXTOS.unshift({ id: 'compartido', nombre: 'Compartido', texto: '' })
 const CLAVE = 'ojala-web'
 const leido = (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || null } catch { return null } })()
@@ -312,7 +314,7 @@ copia($('#copia-css'), ponCss, () => $('#css').textContent)
 
 /* ---- Compartir: el enlace se prepara al escribir, porque Safari solo deja copiar en el mismo instante del clic ---- */
 const LARGO = 12000
-const base = window.claude?.use ? 'https://ojalatipografia.es/' : location.origin + location.pathname
+const base = window.claude?.use ? 'https://ojalatipografia.es/' : location.origin + (traido ? '/' : location.pathname)
 const pasa = (datos, por) => new Response(new Blob([datos]).stream().pipeThrough(por))
 async function enlaza(t) {
   if (!window.CompressionStream) return base + '#t=' + encodeURIComponent(t)
@@ -321,8 +323,8 @@ async function enlaza(t) {
   let c = ''
   for (const x of b) c += String.fromCharCode(x)
   const codigo = btoa(c).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + '0'
-  // El servicio de enlaces/ añade la imagen del texto a la vista previa y salta aquí. No admite direcciones enormes.
-  return base === 'https://ojalatipografia.es/' && codigo.length < 15000 ? 'https://texto.ojalatipografia.es/' + codigo : base + '#z=' + codigo
+  // Con el servicio de enlaces/ el texto va en la dirección, para que la vista previa lo enseñe. No admite direcciones enormes.
+  return base === 'https://ojalatipografia.es/' && codigo.length < 15000 ? base + codigo : base + '#z=' + codigo
 }
 async function lee(h) {
   const v = h.slice(3)
@@ -335,6 +337,8 @@ async function lee(h) {
   while (t.length < LARGO) { const { done, value } = await lector.read(); if (done) break; t += value }
   return t.slice(0, LARGO)
 }
+// Los enlaces antiguos pasan a la forma nueva, para que al copiar la dirección del navegador también salga la imagen
+if (recibido.startsWith('#z=') && location.hash === recibido && base === 'https://ojalatipografia.es/' && !window.claude?.use && recibido.length < 15000) history.replaceState(null, '', '/' + recibido.slice(3))
 let enlace = {}
 async function prepara() {
   const texto = ed.value
