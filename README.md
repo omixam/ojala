@@ -28,4 +28,6 @@ Ojalá tiene la licencia [SIL Open Font License 1.1](OFL.txt), como la [Ibarra R
 
 ## Los enlaces con texto
 
-«Compartir» guarda el texto comprimido dentro del propio enlace. Para que la vista previa enseñe ese texto hace falta un servidor, y de eso se ocupan `api/` y `servidor/`, pensados para Vercel: `api/enlace.js` da la página con los datos de la vista previa y salta a la web, y `api/imagen.js` dibuja la imagen con la propia tipografía. No se guarda ningún texto. La web no los necesita para funcionar.
+«Compartir» guarda el texto comprimido dentro del propio enlace. Para que la vista previa enseñe ese texto hace falta un servidor, y de eso se ocupa la carpeta `enlaces/`, que Cloudflare Pages publica en texto.ojalatipografia.es: da la página con los datos de la vista previa, que salta a la web, y dibuja la imagen con la propia tipografía. No se guarda ninguna lista de textos; las imágenes ya dibujadas quedan una semana en la caché. La web no lo necesita para funcionar.
+
+Al cambiar la tipografía o la cabecera de la web hay que ejecutar `python3 enlaces/prepara.py`, que deja los glifos ya dibujados. Para probarlo: `npx wrangler pages dev` dentro de `enlaces/`. HarfBuzz (`enlaces/servidor/harfbuzz.wasm`) viene de [harfbuzzjs](https://github.com/harfbuzz/harfbuzzjs) 1.6.4, con licencia MIT.

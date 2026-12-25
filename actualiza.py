@@ -46,3 +46,4 @@ h = re.sub(r'(data-n="(\w+)">)[\d.]+', lambda m: m[1] + f"{previa[m[2]]:,}".repl
 h = re.sub(r'(id="version">)[\d.]+', lambda m: m[1] + previa["version"], h)
 (AQUI / "index.html").write_text(h)
 print(previa)
+print("Falta rehacer las imágenes de los enlaces: python3 enlaces/prepara.py")
