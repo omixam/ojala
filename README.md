@@ -20,7 +20,7 @@ Y abre http://localhost:8000.
 
     python3 actualiza.py ojala-X.Y.zip arabismos.csv
 
-Cambia los archivos de `fuente/`, la versión y las cifras de `index.html`. Los nombres propios se cuentan con `nombres.csv`, que debe estar junto a `arabismos.csv`. Al subir el cambio a `main`, GitHub Pages actualiza la web.
+Cambia los archivos de `fuente/`, la versión y las cifras de `index.html`. Los nombres propios se cuentan con `nombres.csv`, que debe estar junto a `arabismos.csv`. Al subir el cambio a `main`, la web se actualiza sola.
 
 ## Licencias
 
