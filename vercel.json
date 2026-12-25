@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/imagen.js": { "includeFiles": "{fuente/Ojala.ttf,servidor/cabecera.png}" }
+  },
+  "redirects": [
+    { "source": "/", "destination": "https://ojalatipografia.es/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/i/:c.png", "destination": "/api/imagen?c=:c" },
+    { "source": "/:c([A-Za-z0-9_-]{4,})", "destination": "/api/enlace?c=:c" }
+  ]
+}

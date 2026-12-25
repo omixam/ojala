@@ -25,3 +25,7 @@ Cambia los archivos de `fuente/`, la versión y las cifras de `index.html`. Los 
 ## Licencias
 
 Ojalá tiene la licencia [SIL Open Font License 1.1](OFL.txt), como la [Ibarra Real Nova](https://github.com/googlefonts/ibarrareal), de José María Ribagorda y Octavio Pardo, de la que es una variación. La web usa además OpenMono, con la misma licencia. Las formas de cada palabra se generan con el diccionario rla-es; su licencia está dentro de `ojala.zip`.
+
+## Los enlaces con texto
+
+«Compartir» guarda el texto comprimido dentro del propio enlace. Para que la vista previa enseñe ese texto hace falta un servidor, y de eso se ocupan `api/` y `servidor/`, pensados para Vercel: `api/enlace.js` da la página con los datos de la vista previa y salta a la web, y `api/imagen.js` dibuja la imagen con la propia tipografía. No se guarda ningún texto. La web no los necesita para funcionar.
