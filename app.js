@@ -527,7 +527,7 @@ new IntersectionObserver(async ([e], o) => {
 function reparte(f) {
   const n = ['seguras', 'dudosas', 'fuera'].map(k => f[k])
   document.querySelectorAll('#reparto i').forEach((e, i) => e.style.flexGrow = n[i])
-  $('#reparto').setAttribute('aria-label', `De ${miles(f.revisadas)} palabras, ${miles(n[0])} tienen origen árabe seguro, ${miles(n[1])} lo tienen dudoso y ${miles(n[2])} quedan fuera de la lista`)
+  $('#reparto').setAttribute('aria-label', `De ${miles(f.revisadas)} palabras, ${miles(n[0])} tienen origen árabe seguro, ${miles(n[1])} lo tienen dudoso y ${miles(n[2])} se estudiaron y se descartaron`)
 }
 // Las cifras y la versión las escribe actualiza.py en el HTML
 reparte(Object.fromEntries([...document.querySelectorAll('[data-n]')].map(e => [e.dataset.n, +e.textContent.replace(/\D/g, '')])))
