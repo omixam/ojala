@@ -164,12 +164,14 @@ for (const m of document.querySelectorAll('.flota')) {
 /* ---- Recuento: misma lista y mismas excepciones que la fuente ---- */
 let SEG = new Set(), DUD = new Set(), MIN = new Set(), NSEG = new Set(), NDUD = new Set(), lista = { ar: [], du: [] }, listo = false
 const PALABRA = /[\p{L}\p{M}]+/gu
+// La tilde puede venir como carácter aparte (NFD): se une solo para consultar, sin tocar el texto ni sus posiciones.
+const nfc = s => s.normalize('NFC')
 function tipo(w, t, i) {
-  const m = w.toLowerCase(), antes = t.slice(Math.max(0, i - 6), i).toLowerCase(), despues = t.slice(i + w.length, i + w.length + 6)
+  const m = nfc(w).toLowerCase(), antes = t.slice(Math.max(0, i - 6), i).toLowerCase(), despues = nfc(t.slice(i + w.length, i + w.length + 8))
   if (m === 'he') return /^ (aquí|ahí)(?![\p{L}\p{M}])/iu.test(despues) ? 'ar' : ''
   if (m === 'balde') return /(^|[^\p{L}\p{M}])(en|de) $/u.test(antes) ? 'ar' : ''
   if (m === 'mate') return /(^|[^\p{L}\p{M}])jaque $/u.test(antes) ? 'ar' : ''
-  if (w[0] !== m[0]) {
+  if (nfc(w)[0] !== m[0]) {
     if (NSEG.has(m)) return 'ar'
     if (NDUD.has(m)) return 'du'
     if (MIN.has(m)) return ''
@@ -205,15 +207,18 @@ function cuenta() {
 }
 function llena(m) {
   const g = new Map()
-  for (const [w, i] of lista[m.id.slice(2)]) { const k = NSEG.has(w.toLowerCase()) || NDUD.has(w.toLowerCase()) ? w : w.toLowerCase(); g.has(k) ? g.get(k).push(i) : g.set(k, [i]) }
+  for (const [x, i] of lista[m.id.slice(2)]) {
+    const w = nfc(x), min = w.toLowerCase(), k = NSEG.has(min) || NDUD.has(min) ? w : min, sitio = [i, i + x.length]
+    g.has(k) ? g.get(k).push(sitio) : g.set(k, [sitio])
+  }
   m.replaceChildren(...[...g].sort((a, b) => a[0].localeCompare(b[0], 'es')).map(([w, ii]) => {
     const b = document.createElement('button')
     b.className = 'ojala'
     // Las que dependen de su vecina se muestran con ella, para que la fuente las marque.
-    b.textContent = w === 'he' || w === 'mate' || w === 'balde' ? ed.value.slice(...(w === 'he' ? [ii[0], ii[0] + 7] : [ii[0] - (w === 'mate' ? 6 : 3), ii[0] + w.length])).replace(/\W+$/u, x => /[íÍ]/.test(x) ? x : '') : w
+    b.textContent = w === 'he' || w === 'mate' || w === 'balde' ? (w === 'he' ? nfc(ed.value.slice(ii[0][0], ii[0][0] + 9)).slice(0, 7) : ed.value.slice(ii[0][0] - (w === 'mate' ? 6 : 3), ii[0][1])).replace(/\W+$/u, x => /[íÍ]/.test(x) ? x : '') : w
     if (ii.length > 1) { const s = document.createElement('small'); s.textContent = '×' + ii.length; b.append(s) }
     let n = 0
-    b.addEventListener('click', () => { const i = ii[n++ % ii.length]; enseña(i, i + w.length); if (ii.length === 1) m.hidePopover() })
+    b.addEventListener('click', () => { enseña(...ii[n++ % ii.length]); if (ii.length === 1) m.hidePopover() })
     return b
   }))
 }
